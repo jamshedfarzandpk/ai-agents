@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>RecruitAI — All Screens Preview</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .screen { page-break-after: always; min-height: 100vh; }
+  @media print { .no-print { display: none; } }
+</style>
+</head>
+<body class="bg-gray-100">
+
+<!-- NAV -->
+<nav class="no-print sticky top-0 z-50 bg-slate-900 text-white px-6 py-3 flex gap-3 flex-wrap text-xs font-medium shadow-lg">
+  <span class="text-indigo-400 font-bold mr-2">RecruitAI Screens:</span>
+  <a href="#login" class="hover:text-indigo-300">01 Login</a>
+  <a href="#dashboard" class="hover:text-indigo-300">02 Dashboard</a>
+  <a href="#candidates" class="hover:text-indigo-300">03 Candidates</a>
+  <a href="#candidate-detail" class="hover:text-indigo-300">04 Candidate Detail</a>
+  <a href="#jobs" class="hover:text-indigo-300">05 Jobs</a>
+  <a href="#job-detail" class="hover:text-indigo-300">06 Job Detail</a>
+  <a href="#applications" class="hover:text-indigo-300">07 Applications</a>
+  <a href="#app-detail" class="hover:text-indigo-300">08 App Detail</a>
+  <a href="#interviews" class="hover:text-indigo-300">09 Interviews</a>
+  <a href="#ai-tasks" class="hover:text-indigo-300">10 AI Tasks</a>
+  <a href="#organizations" class="hover:text-indigo-300">11 Organizations</a>
+  <a href="#users" class="hover:text-indigo-300">12 Users</a>
+  <a href="#audit-logs" class="hover:text-indigo-300">13 Audit Logs</a>
+  <a href="#modal-candidate" class="hover:text-indigo-300">14 Create Candidate Modal</a>
+  <a href="#modal-job" class="hover:text-indigo-300">15 Create Job Modal</a>
+  <a href="#modal-review" class="hover:text-indigo-300">16 AI Review Modal</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 1: LOGIN                                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="login" class="screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl mb-4 shadow-xl shadow-indigo-500/40">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
+      </div>
+      <h1 class="text-3xl font-bold text-white">RecruitAI</h1>
+      <p class="text-slate-400 mt-1 text-sm">AI-Powered Recruitment Platform</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <h2 class="text-xl font-semibold text-gray-900 mb-6">Sign in to your account</h2>
+      <div class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Email address</label>
+          <input type="email" value="admin@recruitai.com" class="w-full px-4 py-2.5 border border-indigo-400 rounded-lg text-sm bg-white text-gray-800 ring-2 ring-indigo-200"/>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+          <input type="password" value="password123" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm bg-gray-50 text-gray-800"/>
+        </div>
+        <button class="w-full bg-indigo-600 text-white font-semibold py-2.5 rounded-lg flex items-center justify-center gap-2">
+          Sign in
+        </button>
+      </div>
+      <p class="text-xs text-center text-gray-400 mt-6">Demo credentials: admin@recruitai.com / password</p>
+    </div>
+  </div>
+</div>
+
+<!-- Reusable sidebar macro via template -->
+<template id="sidebar-tpl">
+<aside class="w-64 bg-slate-900 text-white flex flex-col flex-shrink-0">
+  <div class="h-16 flex items-center px-4 border-b border-slate-700 gap-3">
+    <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center flex-shrink-0">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
+    </div>
+    <span class="font-bold text-lg">RecruitAI</span>
+  </div>
+  <nav class="flex-1 py-4 space-y-0.5 px-2" id="sidebar-nav"></nav>
+  <div class="p-4 border-t border-slate-700 flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-sm font-bold">A</div>
+    <div class="flex-1 min-w-0">
+      <p class="text-sm font-medium">Admin User</p>
+      <p class="text-xs text-slate-400">admin@recruitai.com</p>
+    </div>
+  </div>
+</aside>
+</template>
+
+<script>
+const NAV_ITEMS = [
+  {icon:'M3 7h18M3 12h18M3 17h18', label:'Dashboard', id:'dashboard'},
+  {icon:'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0', label:'Candidates', id:'candidates'},
+  {icon:'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z', label:'Jobs', id:'jobs'},
+  {icon:'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', label:'Applications', id:'applications'},
+  {icon:'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z', label:'Interviews', id:'interviews'},
+  {icon:'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2', label:'AI Tasks', id:'ai-tasks'},
+  {icon:'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4', label:'Organizations', id:'organizations'},
+  {icon:'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z', label:'Users', id:'users'},
+  {icon:'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2', label:'Audit Logs', id:'audit-logs'},
+];
+
+function buildSidebar(activeId) {
+  const nav = NAV_ITEMS.map(n => {
+    const active = n.id === activeId;
+    return `<a href="#${n.id}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}">
+      <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${n.icon}"/></svg>
+      <span>${n.label}</span>
+    </a>`;
+  }).join('');
+  return `<aside class="w-64 bg-slate-900 text-white flex flex-col flex-shrink-0 h-full">
+    <div class="h-16 flex items-center px-4 border-b border-slate-700 gap-3">
+      <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center flex-shrink-0">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
+      </div>
+      <span class="font-bold text-lg">RecruitAI</span>
+    </div>
+    <nav class="flex-1 py-4 px-2 space-y-0.5 overflow-y-auto">${nav}</nav>
+    <div class="p-4 border-t border-slate-700 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-sm font-bold flex-shrink-0">A</div>
+      <div class="flex-1 min-w-0"><p class="text-sm font-medium">Admin User</p><p class="text-xs text-slate-400">admin@recruitai.com</p></div>
+    </div>
+  </aside>`;
+}
+
+function topbar(title) {
+  return `<header class="h-16 bg-white border-b border-gray-200 flex items-center px-4 gap-4 flex-shrink-0">
+    <div class="flex-1 flex items-center gap-2 max-w-md">
+      <div class="relative w-full">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" placeholder="Search candidates, jobs..." class="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg bg-gray-50 focus:outline-none"/>
+      </div>
+    </div>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="relative"><svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-white text-xs flex items-center justify-center">3</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-sm">A</div>
+        <span class="text-sm font-medium text-gray-700">Admin User</span>
+      </div>
+    </div>
+  </header>`;
+}
+
+function badge(label, color) {
+  const c = {green:'bg-green-100 text-green-700',blue:'bg-blue-100 text-blue-700',indigo:'bg-indigo-100 text-indigo-700',yellow:'bg-yellow-100 text-yellow-700',red:'bg-red-100 text-red-700',gray:'bg-gray-100 text-gray-600',orange:'bg-orange-100 text-orange-700',purple:'bg-purple-100 text-purple-700'}[color]||'bg-gray-100 text-gray-600';
+  return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${c}">${label}</span>`;
+}
+</script>
